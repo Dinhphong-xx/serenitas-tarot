@@ -1,0 +1,14 @@
+# Local Netlify folder
+.netlify
+
+node_modules/
+dist/
+.env
+*.tsbuildinfo
+*.tsbuildinfo.*
+# Internal / private — never publish
+DEPLOY-NOTES.md
+db/seed-readings.json
+backup-2026-11-20/
+extracted/
+scripts/

@@ -1,0 +1,26 @@
+{
+  "name": "Serenitas Tarot",
+  "short_name": "Serenitas Tarot",
+  "description": "Trải bài Tarot trực tuyến — lời giải viết riêng cho bạn.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1C0E36",
+  "theme_color": "#1C0E36",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

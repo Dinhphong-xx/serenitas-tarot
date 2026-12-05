@@ -1,0 +1,1 @@
+{"dependencies":{"@libsql/client":"^0.15.0","nodemailer":"^6.10.0"},"description":"Serenitas Tarot — standalone Netlify deployment (static frontend + Functions + Turso + Gmail SMTP + DeepSeek).","name":"serenitas-tarot-netlify","private":true,"scripts":{"db:setup":"node scripts/db-setup.mjs"},"type":"module","version":"1.0.0"}

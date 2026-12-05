@@ -1,0 +1,357 @@
+@import "./fonts/fonts.css";
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Be Vietnam Pro", system-ui, sans-serif;
+
+  --color-night: #1e0b3d;
+  --color-night-2: #2a1450;
+  --color-night-3: #3a1c6b;
+  --color-gold: #c9a227;
+  --color-gold-2: #e7ce7a;
+  --color-ivory: #f6f0df;
+  --color-lav: #b9a8d9;
+
+  /* Extended brand scale — the ONLY other hex codes allowed anywhere in
+     the app (owner order, 2026-11-20: every color code must match the
+     Serenitas identity palette). Deeper night shades for the sky and
+     card-face gradients, the two nebula violets, the gold family's
+     bright/deep stops for the glitter gradient, and one muted rose
+     reserved for form error text. Everything else must reference the
+     palette by token (var(--…) / color-mix), never a stray hex. */
+  --color-abyss: #150830;
+  --color-void: #0a031c;
+  --color-card: #22104a;
+  --color-card-mid: #24104a;
+  --color-card-deep: #1a0836;
+  --color-violet: #7a52c7;
+  --color-violet-deep: #5430a0;
+  --color-gold-bright: #f3dd8e;
+  --color-gold-3: #d9b93f;
+  --color-gold-deep: #a97f14;
+  --color-gold-speck: #926a0a;
+  --color-gold-shadow: #785404;
+  --color-error: #e88ca0;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #1e0b3d;
+  --surface: #2a1450;
+  --surface-2: #341a63;
+  --text: #f6f0df;
+  --dim: #b9a8d9;
+  --border: #4a2b85;
+  --accent: #c9a227;
+  --accent-2: #e7ce7a;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+/* The locked Serenitas brand is a deep-purple night sky in BOTH system
+   modes — there is deliberately no light-mode palette: a pale lavender
+   wash washes out the gold and breaks the celestial-chart card back. */
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+  body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background-color: var(--color-abyss);
+  }
+}
+
+/* Celestial-chart night sky, echoing the locked card back — the locked
+   identity-board background, NOT one flat purple: two tilings of gold /
+   ivory stars, a soft gold halo behind the top of the page, violet nebula
+   glows at the right and lower-left, and a deep-purple vertical fall-off.
+   It MUST live on the SDK root div, not on body: the shell paints
+   `.hatch-space-root` with a solid `background: var(--bg)` across the
+   whole viewport, which completely hides anything painted on body (that
+   is exactly why the page kept rendering as flat purple). Worse, the
+   shell re-paints the same solid fill under its dark-host selectors
+   (`:root:not([data-hatch-host-theme][data-hatch-color-scheme=light]) …`
+   and `:root[data-hatch-host-theme][data-hatch-color-scheme=dark] …`),
+   whose specificity (0,5,0) beats a plain class+attribute rule — and the
+   first of those matches whenever the host declares no light theme,
+   which is the normal case in the app. So this rule is deliberately
+   unlayered and repeats those exact host selectors (plus an element
+   name) to outrank every shell variant in every host theme. Fixed
+   attachment keeps the sky still while the page scrolls over it. */
+div.hatch-space-root[data-hatch-space-root],
+:root:not([data-hatch-host-theme][data-hatch-color-scheme=light]) div.hatch-space-root[data-hatch-space-root],
+:root[data-hatch-host-theme][data-hatch-color-scheme=dark] div.hatch-space-root[data-hatch-space-root] {
+  background-color: var(--color-abyss);
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--color-gold-2) 85%, transparent) 1.4px, transparent 2.1px),
+    radial-gradient(color-mix(in srgb, var(--color-ivory) 60%, transparent) 1.1px, transparent 1.9px),
+    radial-gradient(color-mix(in srgb, var(--color-lav) 50%, transparent) 1px, transparent 1.7px),
+    radial-gradient(680px 440px at 82% -120px, color-mix(in srgb, var(--color-gold) 22%, transparent), transparent 70%),
+    radial-gradient(760px 540px at 88% 22%, color-mix(in srgb, var(--color-violet) 38%, transparent), transparent 68%),
+    radial-gradient(720px 540px at 6% 68%, color-mix(in srgb, var(--color-violet-deep) 40%, transparent), transparent 68%),
+    radial-gradient(900px 620px at 50% 118%, color-mix(in srgb, var(--color-void) 85%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--color-night-2) 0%, var(--color-night) 46%, var(--color-abyss) 100%);
+  background-size:
+    140px 140px,
+    230px 230px,
+    340px 340px,
+    auto,
+    auto,
+    auto,
+    auto,
+    auto;
+  background-position:
+    0 0,
+    70px 100px,
+    150px 40px,
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0;
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Card-face background: a small celestial-chart night sky in the same
+   language as the locked card back — faint gold/ivory stars over a violet
+   glow at the top falling off to deep purple at the foot, never flat. */
+.card-face-bg {
+  background-color: var(--color-card);
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--color-gold-2) 85%, transparent) 1px, transparent 1.6px),
+    radial-gradient(color-mix(in srgb, var(--color-ivory) 50%, transparent) 0.8px, transparent 1.4px),
+    radial-gradient(120% 85% at 50% -10%, color-mix(in srgb, var(--color-violet) 55%, transparent), transparent 62%),
+    radial-gradient(95% 70% at 50% 112%, color-mix(in srgb, var(--color-void) 85%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--surface-2) 0%, var(--color-card-mid) 55%, var(--color-card-deep) 100%);
+  background-size:
+    90px 90px,
+    150px 150px,
+    auto,
+    auto,
+    auto;
+  background-position:
+    0 0,
+    42px 58px,
+    0 0,
+    0 0,
+    0 0;
+}
+
+/* Sparkling gold texture for the Start button (owner request, 2026-11-20):
+   layered gold gradients flecked with bright glitter specks over the base
+   gold gradient, plus a slow diagonal shimmer sweep so the surface twinkles.
+   Painted on the button itself; the sweep lives on a ::after overlay that
+   never blocks clicks. */
+.gold-glitter {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--accent);
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--color-ivory) 95%, transparent) 1.1px, transparent 1.8px),
+    radial-gradient(color-mix(in srgb, var(--color-gold-2) 80%, transparent) 0.9px, transparent 1.5px),
+    radial-gradient(color-mix(in srgb, var(--color-gold-speck) 55%, transparent) 1px, transparent 1.7px),
+    radial-gradient(color-mix(in srgb, var(--color-ivory) 50%, transparent) 0.7px, transparent 1.3px),
+    linear-gradient(135deg, var(--color-gold-bright) 0%, var(--color-gold-2) 30%, var(--color-gold) 58%, var(--color-gold-deep) 82%, var(--color-gold-3) 100%);
+  background-size:
+    46px 46px,
+    34px 34px,
+    58px 58px,
+    22px 22px,
+    auto;
+  background-position:
+    0 0,
+    13px 19px,
+    27px 7px,
+    6px 11px,
+    0 0;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-ivory) 75%, transparent),
+    inset 0 -2px 6px color-mix(in srgb, var(--color-gold-shadow) 45%, transparent),
+    0 4px 18px color-mix(in srgb, var(--color-gold) 35%, transparent);
+}
+.gold-glitter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    color-mix(in srgb, var(--color-ivory) 55%, transparent) 48%,
+    color-mix(in srgb, var(--color-ivory) 12%, transparent) 54%,
+    transparent 68%
+  );
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  animation: goldShimmer 3.4s ease-in-out infinite;
+}
+.gold-glitter > * {
+  position: relative;
+  z-index: 2;
+}
+@keyframes goldShimmer {
+  0% { background-position: 130% 0; }
+  55%, 100% { background-position: -130% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gold-glitter::after { animation: none; }
+}
+
+/* Gold hairline frame used on panels and card faces */
+.gold-frame {
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow:
+    inset 0 0 0 3px var(--bg),
+    inset 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* 3D card flip */
+.flip-scene {
+  perspective: 1200px;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.flip-inner.flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transition: none;
+  }
+}
+
+/* Gentle shuffle sway for the deck */
+@keyframes deckSway {
+  0%, 100% { transform: rotate(-2.5deg) translateY(0); }
+  50% { transform: rotate(2.5deg) translateY(-6px); }
+}
+.deck-sway {
+  animation: deckSway 0.45s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-sway { animation: none; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 0.45s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { animation: none; }
+}
+
+/* Ambient sky motion (owner request, 2026-11-20): nebula clouds drifting
+   very slowly sideways over the locked background artwork, and gold star
+   motes falling gently down the whole viewport. Pure CSS, palette tokens
+   only; the layer itself is pointer-events-none and sits between the
+   background artwork and the page content. Clouds are large soft radial
+   glows (gold at the top, violet lower down) so they read as the same
+   nebula mist already painted in the artwork, just alive. */
+@keyframes cloudDrift {
+  from { transform: translate3d(-4.5vw, 0, 0); }
+  to { transform: translate3d(4.5vw, 0, 0); }
+}
+.ambient-cloud {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(26px);
+  animation: cloudDrift ease-in-out infinite alternate;
+  will-change: transform;
+}
+.ambient-cloud-gold {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--color-gold) 26%, transparent) 0%,
+    color-mix(in srgb, var(--color-gold) 10%, transparent) 45%,
+    transparent 72%
+  );
+}
+.ambient-cloud-violet {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--color-violet) 30%, transparent) 0%,
+    color-mix(in srgb, var(--color-violet-deep) 14%, transparent) 48%,
+    transparent 72%
+  );
+}
+
+/* Gold star motes: a soft glowing dot that falls the full height of the
+   viewport, swaying slightly via the per-mote --sway custom property and
+   fading in/out at the ends of its fall. */
+@keyframes starFall {
+  0% { transform: translate3d(0, -6vh, 0); opacity: 0; }
+  9% { opacity: var(--star-opacity, 0.9); }
+  90% { opacity: var(--star-opacity, 0.9); }
+  100% { transform: translate3d(var(--sway, 24px), 106vh, 0); opacity: 0; }
+}
+.ambient-star {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    var(--color-gold-bright) 0%,
+    var(--color-gold-2) 45%,
+    transparent 72%
+  );
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--color-gold) 55%, transparent);
+  animation: starFall linear infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-cloud { animation: none; }
+  .ambient-star { animation: none; display: none; }
+}
